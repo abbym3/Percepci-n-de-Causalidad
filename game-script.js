@@ -106,6 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {  // Esperar a que to
     const muzzleFlash = document.getElementById("muzzleFlash");
     
     // Estado del experimento
+    const SCORE_LIMIT = 140;        // Total de CE (CED + CEI) con que termina el juego
     let trainingTime = 0;           // Tiempo total de entrenamiento (s, con 3 decimales)
     let i = 0;                      // Índice del bloque de 10s actual
     let j = 0;                      // Índice de la demora actual
@@ -417,7 +418,7 @@ document.addEventListener("DOMContentLoaded", function () {  // Esperar a que to
             return `Tienes un ${average}% de aciertos`;
         }
 
-        if (score >= 100) {
+        if (score >= SCORE_LIMIT) {
             return `Tu porcentaje de aciertos total fue del ${average}%`;
         }
 
@@ -447,7 +448,7 @@ document.addEventListener("DOMContentLoaded", function () {  // Esperar a que to
         resultsHead.style.color = isCorrect? "green":"red";
         resultsText.textContent = getResultText(isCorrect, average, score);
 
-        if(score < 100){
+        if(score < SCORE_LIMIT){
             setTimeout(() => {
                 canTriggerCE = true;
                 acceptingClicks = true;
