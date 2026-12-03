@@ -14,7 +14,7 @@
       --danger:#d9695f;
       --mono: Consolas, "SF Mono", "Cascadia Mono", ui-monospace, monospace;
     }
-    * { box-sizing:border-box; }
+    * { box-sizing:border-box; touch-action:manipulation; } /* touch-action: evita el zoom por doble toque */
     [hidden] { display:none !important; }
     html { color-scheme: dark; }
     body { font-family:"Segoe UI", system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text);
