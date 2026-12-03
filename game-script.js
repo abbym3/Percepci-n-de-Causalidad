@@ -220,6 +220,15 @@ document.addEventListener("DOMContentLoaded", function () {  // Esperar a que to
     // LÓGICA CEI/CED
     // ==============================
 
+    // Consume un ensayo de la demora actual y avanza a la siguiente al agotarse la cuota
+    function consumeEnsayoDemora() {
+        EPD_CED--;
+        if (EPD_CED <= 0) {
+            j++;
+            EPD_CED = CONFIG.EPD_CED; // Reinicia el contador de ensayos por demora
+        }
+    }
+
     function CEI() {
         countCEI++;
         //console.log("¡Cambio de estímulo independiente activado!");
@@ -227,6 +236,10 @@ document.addEventListener("DOMContentLoaded", function () {  // Esperar a que to
         canTriggerCE = false; 
         acceptingClicks = false;
         worker.postMessage("pause");
+
+        // El CEI no tiene demora, pero si consume un ensayo de la demora actual
+        consumeEnsayoDemora();
+
         activateCE(1);
     }
 
@@ -243,11 +256,7 @@ document.addEventListener("DOMContentLoaded", function () {  // Esperar a que to
         // Aplicar la demora actual y recien despues descontar el ensayo,
         // para que cada demora reciba exactamente CONFIG.EPD_CED ensayos
         const d = CONFIG.DEMORA[j % CONFIG.DEMORA.length];
-        EPD_CED--;
-        if (EPD_CED <= 0) {
-            j++;
-            EPD_CED = CONFIG.EPD_CED; // Reinicia el contador de ensayos por demora
-        }
+        consumeEnsayoDemora();
 
         //console.log(`Demora aplicada: ${d}ms`);
 
